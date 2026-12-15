@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --color-red: #B91C1C;
+  --color-red-bright: #EF4444;
+  --color-red-dark: #991B1B;
+  --color-red-light: #FEF2F2;
+  --color-red-soft: #FEE2E2;
+
+  --color-navy: #0F2540;
+  --color-navy-dark: #0A1930;
+  --color-navy-mid: #1B3A66;
+  --color-navy-light: #EEF2F8;
+  --color-navy-soft: #D9E2EF;
+
+  --color-whatsapp: #0F7A3D;
+  --color-whatsapp-dark: #0B5C2E;
+  --color-whatsapp-light: #ECFDF3;
+
+  --color-white: #FFFFFF;
+  --color-grey-bg: #F4F6F8;
+  --color-border: #E5E7EB;
+  --color-muted: #4B5563;
+  --color-text: #1F2937;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--color-text);
+  background-color: var(--color-white);
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-display);
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(
+      circle at 72% 46%,
+      rgba(239, 68, 68, 0.22) 0%,
+      rgba(185, 28, 28, 0.10) 28%,
+      rgba(10, 25, 48, 0) 60%
+    ),
+    radial-gradient(
+      circle at 24% 28%,
+      rgba(27, 58, 102, 0.35) 0%,
+      rgba(5, 11, 20, 0) 55%
+    ),
+    linear-gradient(135deg, #050B14 0%, #0A1930 52%, #0F2540 100%);
+}
+
+.footer-gradient {
+  background: linear-gradient(135deg, #0A1930 0%, #0F2540 60%, #1B3A66 100%);
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(180deg, #C62222 0%, #A31818 100%);
+}
+
+.btn-primary-gradient:hover {
+  background: linear-gradient(180deg, #B91C1C 0%, #991B1B 100%);
+}
+
+/* Reference-style gradient typography */
+.hero-title-gradient-red {
+  background: linear-gradient(180deg, #FCA5A5 0%, #EF4444 55%, #B91C1C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-title-gradient-light {
+  background: linear-gradient(180deg, #FFFFFF 20%, #DBEAFE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-title-gradient-sprayed-navy {
+  background: linear-gradient(180deg, #0A1930 0%, #1B3A66 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-title-gradient-sprayed-red {
+  background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px -8px rgba(15, 37, 64, 0.14);
+  }
+}
+
+/* 3D Flip cards (Achievements & Reviews) */
+.flip-perspective {
+  perspective: 1000px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .flip-card:hover .flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-card[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Slow sliding marquee for reviews */
+@keyframes reviewMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.review-track {
+  display: flex;
+  width: max-content;
+  animation: reviewMarquee 36s linear infinite;
+}
+
+.review-marquee:hover .review-track,
+.review-marquee:focus-within .review-track {
+  animation-play-state: paused;
+}
+
+/* Dense initial powder sweep hiding old heading before new heading shows */
+@keyframes headlineCoverSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(48px) scale(0.86);
+  }
+  28% {
+    opacity: 1;
+    transform: translateX(0px) scale(1.05);
+  }
+  58% {
+    opacity: 0.96;
+    transform: translateX(-8px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-24px) scale(1.12);
+  }
+}
+
+.headline-cover-sweep {
+  animation: headlineCoverSweep 900ms ease-out forwards;
+}
+
+/* Continuous ambient white spray cloud drifting behind sprayed headline */
+@keyframes continuousSprayMist {
+  0% {
+    transform: translate3d(6px, 0, 0) scale(1);
+    opacity: 0.86;
+  }
+  50% {
+    transform: translate3d(-10px, -4px, 0) scale(1.04);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(6px, 0, 0) scale(1);
+    opacity: 0.86;
+  }
+}
+
+.continuous-spray-mist {
+  animation: continuousSprayMist 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-lift {
+    transition: none;
+  }
+
+  .card-lift:hover {
+    transform: none;
+  }
+
+  .flip-inner {
+    transition: none;
+    transform: none !important;
+  }
+
+  .flip-card[data-flipped="true"] .flip-face-front {
+    display: none;
+  }
+
+  .flip-card:not([data-flipped="true"]) .flip-face-back {
+    display: none;
+  }
+
+  .flip-face-back {
+    transform: none;
+  }
+
+  .review-marquee {
+    overflow-x: auto;
+  }
+
+  .review-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .review-duplicate {
+    display: none;
+  }
+
+  .headline-cover-sweep {
+    animation: none;
+    opacity: 0;
+  }
+
+  .continuous-spray-mist {
+    animation: none;
+  }
+}
